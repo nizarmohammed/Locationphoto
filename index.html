@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>notepad</title>
+</head>
+<style type="text/css">
+ol,ul{
+display:block;
+list-style-type:none;
+margin:3px;
+}
+</style><body>
+<div>&lt;!DOCTYPE html&gt;<br>
+&lt;html lang="en"&gt;<br>
+&lt;head&gt;<br>
+&nbsp; &lt;meta charset="UTF-8" /&gt;<br>
+&nbsp; &lt;title&gt;GPS &amp; Front Camera Tracker&lt;/title&gt;<br>
+&nbsp; &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;<br>
+<br>
+&nbsp; &lt;style&gt;<br>
+&nbsp;&nbsp;&nbsp; :root {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: #0f172a;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #e5e7eb;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; body {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin: 0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; min-height: 100vh;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; display: flex;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; align-items: stretch;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; justify-content: center;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; padding: 16px;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .app {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; width: 100%;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; max-width: 900px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: #020617;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border-radius: 20px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; padding: 20px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; box-sizing: border-box;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; display: grid;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; gap: 16px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; grid-template-columns: 1.2fr 1fr;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; @media (max-width: 720px) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .app {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; grid-template-columns: 1fr;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; h1 {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 1.4rem;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin: 0 0 4px;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .subtitle {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 0.85rem;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #9ca3af;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin-bottom: 12px;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .card {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: #020617;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border-radius: 16px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border: 1px solid rgba(148, 163, 184, 0.2);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; padding: 14px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; box-sizing: border-box;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .card-header {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; display: flex;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; justify-content: space-between;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; align-items: center;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin-bottom: 8px;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .card-title {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 0.95rem;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-weight: 600;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .status-chip {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 0.75rem;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; padding: 3px 8px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border-radius: 999px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: rgba(148, 163, 184, 0.15);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #9ca3af;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .status-chip.ok {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: rgba(34, 197, 94, 0.2);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #bbf7d0;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .status-chip.error {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: rgba(239, 68, 68, 0.2);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #fecaca;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; button {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font: inherit;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border-radius: 999px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border: none;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; padding: 8px 14px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; cursor: pointer;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: #2563eb;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: white;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 0.85rem;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; display: inline-flex;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; align-items: center;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; gap: 6px;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; button.secondary {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: transparent;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border: 1px solid rgba(148, 163, 184, 0.5);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #e5e7eb;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; button:disabled {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; opacity: 0.5;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; cursor: default;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .btn-row {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; display: flex;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; flex-wrap: wrap;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; gap: 8px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin-bottom: 8px;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; video {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; width: 100%;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border-radius: 14px;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; background: #020617;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; border: 1px solid rgba(148, 163, 184, 0.3);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; aspect-ratio: 3 / 4;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; object-fit: cover;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .info-line {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 0.8rem;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin: 4px 0;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; display: flex;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; justify-content: space-between;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; gap: 8px;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .info-label {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #9ca3af;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .info-value {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; text-align: right;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; word-break: break-all;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; .small {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; font-size: 0.75rem;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #6b7280;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; margin-top: 6px;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; a {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; color: #60a5fa;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; text-decoration: none;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp; &lt;/style&gt;<br>
+&lt;/head&gt;<br>
+&lt;body&gt;<br>
+&nbsp; &lt;div class="app"&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;!-- CAMERA COLUMN --&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;section class="card"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;div class="card-header"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;div&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;div class="card-title"&gt;Front Camera&lt;/div&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;div class="small"&gt;Uses &lt;code&gt;getUserMedia&lt;/code&gt; with &lt;code&gt;facingMode: "user"&lt;/code&gt;&lt;/div&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;/div&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;span id="cameraStatus" class="status-chip"&gt;Idle&lt;/span&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;/div&gt;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;div class="btn-row"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;button id="startCameraBtn"&gt;Start Camera&lt;/button&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;button id="stopCameraBtn" class="secondary" disabled&gt;Stop Camera&lt;/button&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;/div&gt;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;video id="video" autoplay playsinline muted&gt;&lt;/video&gt;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;div id="cameraError" class="small"&gt;&lt;/div&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;/section&gt;<br>
+<br>
+&nbsp;&nbsp;&nbsp; &lt;!-- GPS COLUMN --&gt;<br>
+&nbsp;&nbsp;&nbsp; &lt;section class="card"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;div class="card-header"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;div&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;div class="card-title"&gt;GPS Location (Watch)&lt;/div&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;div class="small"&gt;Uses &lt;code&gt;navigator.geolocation.watchPosition&lt;/code&gt;&lt;/div&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;/div&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;span id="gpsStatus" class="status-chip"&gt;Idle&lt;/</div>
+</body>
+</html>
